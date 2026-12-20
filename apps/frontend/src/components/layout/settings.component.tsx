@@ -34,6 +34,10 @@ import { GlobalSettings } from '@gitroom/frontend/components/settings/global.set
 import { AppsComponent } from '@gitroom/frontend/components/settings/apps.component';
 import { ThirdPartyComponent } from '@gitroom/frontend/components/third-parties/third-party.component';
 import { Plugs } from '@gitroom/frontend/components/plugs/plugs';
+import {
+  AppKeysComponent,
+  useCanManageAppKeys,
+} from '@gitroom/frontend/components/settings/app-keys.component';
 export const SettingsPopup: FC<{
   getRef?: Ref<any>;
 }> = (props) => {
@@ -84,6 +88,7 @@ export const SettingsPopup: FC<{
   }, []);
 
   const t = useT();
+  const { data: appKeysAccess } = useCanManageAppKeys();
   const list = useMemo(() => {
     const arr = [];
     arr.push({ tab: 'global_settings', label: t('global_settings', 'Global Settings') });
@@ -114,9 +119,12 @@ export const SettingsPopup: FC<{
     arr.push({ tab: 'integrations', label: t('integrations', 'Integrations') });
     arr.push({ tab: 'plugs', label: t('plugs', 'Plugs') });
     arr.push({ tab: 'apps', label: t('apps', 'Apps') });
+    if (appKeysAccess?.canManage) {
+      arr.push({ tab: 'app_keys', label: t('app_keys', 'App Keys') });
+    }
 
     return arr;
-  }, [user, isGeneral, showLogout, t]);
+  }, [user, isGeneral, showLogout, t, appKeysAccess]);
 
   const [tab, setTab] = useState(() => {
     const requested = url.get('tab');
@@ -174,6 +182,11 @@ export const SettingsPopup: FC<{
                 !getRef && 'rounded-[4px]'
               )}
             >
+              {tab === 'app_keys' && !!appKeysAccess?.canManage && (
+                <div>
+                  <AppKeysComponent />
+                </div>
+              )}
               {tab === 'global_settings' && (
                 <div>
                   <GlobalSettings />

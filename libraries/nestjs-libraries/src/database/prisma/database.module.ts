@@ -45,6 +45,8 @@ import { SignatureRepository } from '@gitroom/nestjs-libraries/database/prisma/s
 import { SignatureService } from '@gitroom/nestjs-libraries/database/prisma/signatures/signature.service';
 import { AutopostRepository } from '@gitroom/nestjs-libraries/database/prisma/autopost/autopost.repository';
 import { AutopostService } from '@gitroom/nestjs-libraries/database/prisma/autopost/autopost.service';
+import { AppSettingsService } from '@gitroom/nestjs-libraries/database/prisma/app-settings/app-settings.service';
+import { AppSettingsRepository } from '@gitroom/nestjs-libraries/database/prisma/app-settings/app-settings.repository';
 import { SetsService } from '@gitroom/nestjs-libraries/database/prisma/sets/sets.service';
 import { SetsRepository } from '@gitroom/nestjs-libraries/database/prisma/sets/sets.repository';
 import { ThirdPartyRepository } from '@gitroom/nestjs-libraries/database/prisma/third-party/third-party.repository';
@@ -118,6 +120,8 @@ import { AdminStatsService } from '@gitroom/nestjs-libraries/database/prisma/adm
     ShortLinkService,
     SetsService,
     SetsRepository,
+    AppSettingsService,
+    AppSettingsRepository,
     ThirdPartyRepository,
     ThirdPartyService,
     OAuthRepository,

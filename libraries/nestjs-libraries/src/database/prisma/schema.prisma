@@ -1948,3 +1948,13 @@ model Announcement {
   color       AnnouncementColor @default(INFO)
   createdAt   DateTime          @default(now())
 }
+
+// Jboltle fork: app-level API keys (social platform client ids/secrets)
+// entered in Settings > App Keys instead of as Railway environment variables.
+// Values are encrypted with the instance's JWT_SECRET-derived key.
+model AppSetting {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+  createdAt DateTime @default(now())
+}
