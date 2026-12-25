@@ -12,6 +12,7 @@ dist
 /apps/workers/dist
 /apps/cron/dist
 /apps/commands/dist
+/apps/supervisor/target
 .devcontainer
 **/.git
 **/*.md
