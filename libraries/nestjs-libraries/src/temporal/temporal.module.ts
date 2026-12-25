@@ -71,6 +71,13 @@ export const getTemporalModule = (
                   autoStart: true,
                   workerOptions: {
                     maxConcurrentActivityTaskExecutions: concurrency || 1000000,
+                    // The SDK keeps 10 polls open per queue by default, which
+                    // over every provider burns CPU while nothing is queued.
+                    // One poll still picks up each task, and does not limit how
+                    // many run at once.
+                    ...(taskQueue !== 'main'
+                      ? { maxConcurrentActivityTaskPolls: 1 }
+                      : {}),
                     // By default the SDK throttles heartbeat sends to 60s, so
                     // against the workflow's heartbeatTimeout one dropped send
                     // or a minute of event-loop lag eats most of the margin.
@@ -90,6 +97,7 @@ export const getTemporalModule = (
                 autoStart: true,
                 workerOptions: {
                   maxConcurrentActivityTaskExecutions: 10,
+                  maxConcurrentActivityTaskPolls: 1,
                   maxTaskQueueActivitiesPerSecond: perSecond,
                 },
               })),

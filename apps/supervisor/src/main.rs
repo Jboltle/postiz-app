@@ -277,7 +277,8 @@ async fn main() -> std::io::Result<()> {
     let (stop_all, stopping) = watch::channel(false);
     let jobs = tokio::spawn(keep_running(orchestrator, stopping));
     for (app, port) in [(&backend, backend_port), (&frontend, 4200u16)] {
-        let listener = TcpListener::bind(("0.0.0.0", port)).await?;
+        // IPv4 and IPv6: nginx resolves localhost to both
+        let listener = TcpListener::bind(("::", port)).await?;
         tokio::spawn(serve(app.clone(), listener));
     }
 
